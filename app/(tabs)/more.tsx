@@ -26,6 +26,8 @@ const MODULES: ModuleTile[] = [
   { route: '/modules/team', label: 'تیم پروژه', icon: 'people-outline', tint: '#A78BFA' },
   { route: '/modules/hse', label: 'ایمنی و بهداشت (HSE)', icon: 'shield-checkmark-outline', tint: '#34D399' },
   { route: '/modules/contracts', label: 'قراردادها', icon: 'briefcase-outline', tint: '#F472B6' },
+  { route: '/modules/contract-store', label: 'فروشگاه قراردادها', icon: 'ribbon-outline', tint: GOLD },
+  { route: '/modules/videos', label: 'ویدیوهای ساختمانی', icon: 'play-circle-outline', tint: '#EF4444' },
   { route: '/modules/reports', label: 'گزارش‌ها', icon: 'bar-chart-outline', tint: '#38BDF8' },
   { route: '/modules/assistant', label: 'دستیار هوشمند', icon: 'sparkles-outline', tint: GOLD },
 ];

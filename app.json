@@ -17,7 +17,8 @@
       "bundleIdentifier": "com.sazeh.app"
     },
     "android": {
-      "package": "com.sazeh.app"
+      "package": "com.sazeh.app",
+      "allowBackup": false
     },
     "web": {
       "bundler": "metro",
