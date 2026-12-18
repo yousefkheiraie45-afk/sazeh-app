@@ -1,3 +1,4 @@
+import { DeleteButton } from '../../src/components/DeleteButton';
 import React, { useState, useCallback } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, ScrollView, SafeAreaView, Alert } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -67,6 +68,7 @@ export default function DesignScreen() {
               const badge = getStatusBadge(item.status);
               return (
                 <GlassCard key={item.id} style={styles.card}>
+<DeleteButton table="design_assets" id={item.id} onDone={loadData} />
                   <View style={styles.cardHeader}>
                     <Text style={styles.cardTitle}>{item.name}</Text>
                     <View style={styles.badgeRow}>

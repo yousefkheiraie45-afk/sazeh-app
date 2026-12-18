@@ -3,6 +3,7 @@ import { View, Text, ActivityIndicator, StyleSheet, I18nManager } from 'react-na
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { initDatabase } from '../src/db/database';
+import { KheiraeiLogo } from '../src/components/KheiraeiLogo';
 import { darkColors } from '../src/theme';
 
 I18nManager.allowRTL(true);
@@ -31,7 +32,8 @@ export default function RootLayout() {
     return (
       <View style={styles.loading}>
         <ActivityIndicator size="large" color={darkColors.primary} />
-        <Text style={styles.loadingText}>مسیر ساخت</Text>
+        <KheiraeiLogo size={84} />
+        <Text style={styles.loadingText}>سازه</Text>
         <Text style={styles.loadingSubtext}>در حال آماده‌سازی...</Text>
       </View>
     );

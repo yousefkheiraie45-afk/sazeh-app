@@ -3,6 +3,11 @@ import { View, Text, StyleSheet, Animated, Dimensions, SafeAreaView } from 'reac
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
+import { KheiraeiLogo } from '../src/components/KheiraeiLogo';
+import { REQUIRE_LOGIN } from '../src/config';
+import { getSession } from '../src/services/session';
+import * as LocalAuth from 'expo-local-authentication';
+import { TouchableOpacity } from 'react-native';
 import { Button } from '../src/components';
 import { BlueprintBackground } from '../src/components';
 import { darkColors, spacing, radius } from '../src/theme';
@@ -28,6 +33,29 @@ export default function LandingScreen() {
     ]).start();
   }, []);
 
+  const [locked, setLocked] = React.useState(false);
+  const unlock = React.useCallback(async () => {
+    if (!REQUIRE_LOGIN) return;
+    const s = await getSession();
+    if (!s) { router.replace('/login'); return; }
+    const ok = (await LocalAuth.hasHardwareAsync()) && (await LocalAuth.isEnrolledAsync());
+    if (!ok) { setLocked(false); return; } // no biometrics on this phone: the SMS login is the gate
+    const r = await LocalAuth.authenticateAsync({ promptMessage: 'ورود به سازه', cancelLabel: 'انصراف' });
+    setLocked(!r.success);
+  }, []);
+  useEffect(() => { unlock(); }, [unlock]);
+
+  if (locked) {
+    return (
+      <SafeAreaView style={styles.container}>
+        <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: 16 }}>
+          <KheiraeiLogo size={90} />
+          <TouchableOpacity onPress={unlock}><Text style={{ color: darkColors.primary, fontSize: 16 }}>باز کردن قفل</Text></TouchableOpacity>
+        </View>
+      </SafeAreaView>
+    );
+  }
+
   return (
     <SafeAreaView style={styles.container}>
       <LinearGradient
@@ -45,7 +73,8 @@ export default function LandingScreen() {
           ]}
         >
           <View style={styles.hero}>
-            <Text style={styles.title}>مسیر ساخت</Text>
+            <KheiraeiLogo size={110} />
+            <Text style={styles.title}>سازه</Text>
             <Text style={styles.subtitle}>
               مدیریت هوشمند ساخت‌وساز{'\n'}کاملاً آفلاین
             </Text>

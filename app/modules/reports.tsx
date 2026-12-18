@@ -1,3 +1,4 @@
+import { DeleteButton } from '../../src/components/DeleteButton';
 import React, { useState, useCallback } from 'react';
 import { Text, TouchableOpacity, StyleSheet, ScrollView, SafeAreaView, View, Alert } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
@@ -56,6 +57,7 @@ export default function ReportsScreen() {
           <EmptyState icon="bar-chart-outline" title="گزارشی ثبت نشده است" />
         ) : reports.map(r => (
           <GlassCard key={r.id} style={styles.card}>
+<DeleteButton table="reports" id={r.id} onDone={load} />
             <Text style={styles.title}>{r.title}</Text>
             <Text style={styles.muted}>{projects.find(p => p.id === r.projectId)?.name} • {r.createdAt}</Text>
             <Text style={styles.text}>{r.summary}</Text>

@@ -1,12 +1,14 @@
+import { getToken } from './session';
 import { API_PAY, API_VIDEO, isConfigured } from '../config';
 
 // HTTPS-only fetch with timeout; errors carry the HTTP status
-async function call(base: string, path: string, init?: RequestInit) {
+export async function call(base: string, path: string, init?: RequestInit) {
   if (!isConfigured(base)) throw new Error('NOT_CONFIGURED');
+  const token = await getToken();
   const ctl = new AbortController();
   const t = setTimeout(() => ctl.abort(), 15000);
   try {
-    const r = await fetch(base + path, { ...init, signal: ctl.signal, headers: { 'Content-Type': 'application/json' } });
+    const r = await fetch(base + path, { ...init, signal: ctl.signal, headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: 'Bearer ' + token } : {}) } });
     if (!r.ok) throw new Error('HTTP ' + r.status);
     return r;
   } finally { clearTimeout(t); }

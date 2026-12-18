@@ -1,3 +1,4 @@
+import { DeleteButton } from '../../src/components/DeleteButton';
 import React, { useState, useCallback } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, ScrollView, SafeAreaView, Alert } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -55,6 +56,7 @@ export default function StructureScreen() {
               const badge = getStatusBadge(item.status);
               return (
                 <GlassCard key={item.id} style={styles.card}>
+<DeleteButton table="structural_items" id={item.id} onDone={loadData} />
                   <View style={styles.cardHeader}>
                     <Text style={styles.cardTitle}>{item.title}</Text>
                     <View style={[styles.badge, { backgroundColor: badge.color + '20' }]}>

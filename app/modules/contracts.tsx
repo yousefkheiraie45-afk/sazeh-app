@@ -1,4 +1,5 @@
 
+import { DeleteButton } from '../../src/components/DeleteButton';
 import React, { useState, useCallback, useMemo } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, ScrollView, SafeAreaView, Alert } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -52,6 +53,7 @@ export default function ContractsScreen() {
               const badge = getStatusBadge(c.status);
               return (
                 <GlassCard key={c.id} style={styles.card}>
+<DeleteButton table="contracts" id={c.id} onDone={loadData} />
                   <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
                     <Text style={styles.cardTitle}>{c.title}</Text>
                     <View style={{ backgroundColor: badge.color+'20', padding: 4, borderRadius: 8 }}>

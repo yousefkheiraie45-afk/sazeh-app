@@ -212,6 +212,6 @@ export async function seed(db: SQLite.SQLiteDatabase): Promise<void> {
   // Insert assistant initial message
   await db.runAsync(
     `INSERT INTO assistant_messages (role, content, timestamp) VALUES (?, ?, ?)`,
-    'assistant', 'سلام! به دستیار هوشمند «مسیر ساخت» خوش آمدید. چطور می‌تونم کمکتون کنم؟', TODAY
+    'assistant', 'سلام! به دستیار هوشمند «سازه» خوش آمدید. چطور می‌تونم کمکتون کنم؟', TODAY
   );
 }

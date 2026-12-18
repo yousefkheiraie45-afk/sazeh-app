@@ -1,4 +1,5 @@
 
+import { DeleteButton } from '../../src/components/DeleteButton';
 import React, { useState, useCallback, useMemo } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, ScrollView, SafeAreaView, Alert } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -63,6 +64,7 @@ export default function BudgetScreen() {
           <ScrollView contentContainerStyle={{ paddingBottom: 120 }}>
             {items.map((item) => (
               <GlassCard key={item.id} style={styles.card}>
+<DeleteButton table="budget_items" id={item.id} onDone={loadData} />
                 <Text style={styles.cardTitle}>{item.description}</Text>
                 <Text style={styles.cardSub}>{item.category}</Text>
                 <Text style={styles.cardText}>{formatCurrency(item.planned)}</Text>

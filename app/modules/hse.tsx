@@ -1,3 +1,4 @@
+import { DeleteButton } from '../../src/components/DeleteButton';
 import React, { useState, useCallback } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, ScrollView, SafeAreaView, Alert } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -76,6 +77,7 @@ export default function HSNScreen() {
               const badge = getSeverityBadge(item.severity);
               return (
                 <GlassCard key={item.id} style={styles.card}>
+<DeleteButton table="hse_incidents" id={item.id} onDone={loadData} />
                   <View style={styles.cardHeader}>
                     <Text style={styles.cardTitle}>{getTypeLabel(item.type)}</Text>
                     <View style={[styles.badge, { backgroundColor: badge.color + '20' }]}>

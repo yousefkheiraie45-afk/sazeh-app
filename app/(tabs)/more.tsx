@@ -28,8 +28,10 @@ const MODULES: ModuleTile[] = [
   { route: '/modules/contracts', label: 'قراردادها', icon: 'briefcase-outline', tint: '#F472B6' },
   { route: '/modules/contract-store', label: 'فروشگاه قراردادها', icon: 'ribbon-outline', tint: GOLD },
   { route: '/modules/videos', label: 'ویدیوهای ساختمانی', icon: 'play-circle-outline', tint: '#EF4444' },
+  { route: '/modules/calculator', label: 'ماشین‌حساب مصالح', icon: 'calculator-outline', tint: '#38BDF8' },
   { route: '/modules/reports', label: 'گزارش‌ها', icon: 'bar-chart-outline', tint: '#38BDF8' },
   { route: '/modules/assistant', label: 'دستیار هوشمند', icon: 'sparkles-outline', tint: GOLD },
+  { route: '/login?logout=1', label: 'خروج از حساب', icon: 'log-out-outline', tint: '#EF4444' },
 ];
 
 export default function MoreScreen() {
@@ -39,7 +41,7 @@ export default function MoreScreen() {
         <GlassCard style={styles.heroCard} variant="elevated">
           <View style={styles.heroRow}>
             <View style={styles.heroTextBlock}>
-              <Text style={styles.heroTitle}>مسیر ساخت</Text>
+              <Text style={styles.heroTitle}>سازه</Text>
               <Text style={styles.heroSubtitle}>نسخه ۱.۰ • کاملاً آفلاین</Text>
               <Text style={styles.heroDesc}>
                 سامانه جامع مدیریت پروژه‌های ساختمانی — برنامه‌ریزی، متریال، بودجه و تیم

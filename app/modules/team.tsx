@@ -1,4 +1,5 @@
 
+import { DeleteButton } from '../../src/components/DeleteButton';
 import React, { useState, useCallback, useMemo } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, ScrollView, SafeAreaView, Alert } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -44,6 +45,7 @@ export default function TeamScreen() {
           <ScrollView contentContainerStyle={{ paddingBottom: 120 }}>
             {members.map((m) => (
               <GlassCard key={m.id} style={styles.card}>
+<DeleteButton table="team_members" id={m.id} onDone={loadData} />
                 <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                   <View style={styles.avatar}><Text style={styles.avatarText}>{m.name.charAt(0)}</Text></View>
                   <View>
